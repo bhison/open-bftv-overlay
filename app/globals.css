@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-impact: Impact, "Arial Black", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html {
+  background: transparent;
+}
+
+body {
+  background: transparent;
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.font-impact {
+  font-family: Impact, "Arial Black", Arial, sans-serif;
+}
+
+@keyframes neon-glow {
+  0%, 100% {
+    color: #00d9d9;
+    -webkit-text-stroke: 1px white;
+    text-stroke: 1px white;
+    text-shadow: 
+      0 0 3px #00d9d9,
+      0 0 6px #00d9d9;
+  }
+  25% {
+    color: #d900d9;
+    -webkit-text-stroke: 1px white;
+    text-stroke: 1px white;
+    text-shadow: 
+      0 0 3px #d900d9,
+      0 0 6px #d900d9;
+  }
+  50% {
+    color: #d9d900;
+    -webkit-text-stroke: 1px white;
+    text-stroke: 1px white;
+    text-shadow: 
+      0 0 3px #d9d900,
+      0 0 6px #d9d900;
+  }
+  75% {
+    color: #00d900;
+    -webkit-text-stroke: 1px white;
+    text-stroke: 1px white;
+    text-shadow: 
+      0 0 3px #00d900,
+      0 0 6px #00d900;
+  }
+}
+
+.animate-neon {
+  animation: neon-glow 6s ease-in-out infinite;
+}
+
+.bg-tiles-responsive {
+  background-image: url(/inverse-rays.png);
+  background-repeat: repeat;
+  background-size: calc(100vw / 3) auto;
+  opacity: 0.1;
+}
+
+@media (min-width: 768px) {
+  .bg-tiles-responsive {
+    background-size: calc(100vw / 5) auto;
+  }
+}
